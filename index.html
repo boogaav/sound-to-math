@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>If Math Functions had a Sound — sound → formula</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="controls">
+    <button id="uploadBtn" class="primary">Upload audio</button>
+    <input type="file" id="fileInput" accept="audio/*" hidden>
+    <button id="recordBtn">● Record 4s</button>
+    <span class="sep"></span>
+    <button id="demoChordBtn">Demo: string</button>
+    <button id="demoMelodyBtn">Demo: melody</button>
+    <span class="sep"></span>
+    <select id="modeSel" title="Mode">
+      <option value="wave">Waveform → formula</option>
+      <option value="melody">Melody line</option>
+    </select>
+    <select id="colorSel" title="Color">
+      <option value="#ff6f61">crimson</option>
+      <option value="#c86bfa">violet</option>
+      <option value="#4dd8ff">cyan</option>
+      <option value="#7dff6b">lime</option>
+      <option value="#ffc44d">amber</option>
+    </select>
+    <label class="slider-wrap" title="Number of harmonics in the formula">
+      harmonics <input type="range" id="partialsSlider" min="2" max="8" value="5">
+      <span id="partialsVal">5</span>
+    </label>
+    <input type="text" id="labelInput" placeholder="song name (melody caption)">
+    <span class="sep"></span>
+    <button id="playBtn">▶ Play the function</button>
+    <button id="downloadBtn">↓ PNG</button>
+  </div>
+  <div class="stage">
+    <canvas id="poster" width="1600" height="900"></canvas>
+  </div>
+  <div class="status" id="status">Drop an audio file anywhere, or try a demo.</div>
+  <script src="app.js"></script>
+</body>
+</html>
